@@ -11,3 +11,12 @@ def test_find_common_items_with_no_common_elements():
 
 def test_find_common_items_with_empty_list():
     assert find_common_items([], [1, 2, 3]) == []
+
+
+def test_find_common_items_with_duplicates_and_negative_numbers():
+    assert find_common_items([-3, -3, -1, 2], [-1, 4, -3, -3]) == [-3, -1]
+
+
+def test_find_common_items_supports_unhashable_values():
+    assert find_common_items([[1], [1], [2]], [[2], [1]]) == [[1], [2]]
+    assert find_common_items([[1]], [1]) == []

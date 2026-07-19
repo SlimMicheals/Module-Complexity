@@ -20,3 +20,11 @@ def test_empty_array():
 
 def test_all_duplicates():
     assert remove_duplicates([1, 1, 1, 1]) == [1]
+
+
+def test_negative_numbers():
+    assert remove_duplicates([-2, -2, 0, -1]) == [-2, 0, -1]
+
+
+def test_unhashable_values():
+    assert remove_duplicates([[1], [1], [2]]) == [[1], [2]]

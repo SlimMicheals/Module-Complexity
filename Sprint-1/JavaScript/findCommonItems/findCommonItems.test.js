@@ -23,12 +23,19 @@ assert.deepStrictEqual(
   [],
   "Should handle empty array"
 );
+assert.deepStrictEqual(findCommonItems([], []), [], "Should handle two empty arrays");
 
 // Test with duplicate elements
 assert.deepStrictEqual(
   findCommonItems([1, 1, 2, 2], [1, 2, 2]),
   [1, 2],
   "Should handle duplicate elements"
+);
+
+assert.deepStrictEqual(
+  findCommonItems([-3, -1, 2], [-1, 4, -3, -3]),
+  [-3, -1],
+  "Should handle negative numbers and preserve first-array order"
 );
 
 console.log("✓ All findCommonItems tests passed!");
