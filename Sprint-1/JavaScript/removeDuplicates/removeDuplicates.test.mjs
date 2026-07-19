@@ -27,4 +27,14 @@ assert.deepStrictEqual(
   "Should handle array with all duplicates"
 );
 
+assert.deepStrictEqual(
+  removeDuplicates([-2, -2, 0, -1]),
+  [-2, 0, -1],
+  "Should handle negative numbers"
+);
+
+const nanResults = removeDuplicates([NaN, NaN]);
+assert.strictEqual(nanResults.length, 2, "Should preserve strict-equality NaN behavior");
+assert.ok(nanResults.every(Number.isNaN), "Should retain both NaN values");
+
 console.log("✓ All removeDuplicates tests passed!");

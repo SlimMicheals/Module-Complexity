@@ -9,26 +9,21 @@
  *   "product": 30 // 2 * 3 * 5
  * }
  *
- * Time Complexity:
- * Space Complexity:
- * Optimal Time Complexity:
+ * Time Complexity: O(n), because every number is visited once.
+ * Space Complexity: O(1), because only two running totals are stored.
+ * Optimal Time Complexity: O(n), because every input value must be read.
  *
  * @param {Array<number>} numbers - Numbers to process
  * @returns {Object} Object containing running total and product
  */
 export function calculateSumAndProduct(numbers) {
   let sum = 0;
-  for (const num of numbers) {
-    sum += num;
-  }
-
   let product = 1;
-  for (const num of numbers) {
-    product *= num;
+
+  for (const number of numbers) {
+    sum += number;
+    product *= number;
   }
 
-  return {
-    sum: sum,
-    product: product,
-  };
+  return {sum, product};
 }
